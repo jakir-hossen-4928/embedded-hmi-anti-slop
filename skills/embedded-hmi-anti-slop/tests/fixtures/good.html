@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="panel.css">
+<style>
+  .reading { box-shadow: none; backdrop-filter: none; border-radius: 4px; }
+  :root { --value: #FFF0E8; }
+  .panel { color: var(--value); border-left: 1px solid var(--border); }
+  .alarm { color: var(--warning); }
+</style>
+<h1>Pump station</h1>
+<p class="alarm">◆ WARN · Inlet pressure low</p>
+<p class="reading">Discharge pressure <data value="245.2">245.2</data> kPa</p>
+<button type="button">Stop pump 2</button>
+<a href="https://example.com/manual">Operator manual</a>

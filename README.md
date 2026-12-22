@@ -4,6 +4,8 @@
 
 An agent skill for industrial and embedded HMI screens in PLC, SCADA, IoT and robotics projects. It guides agents toward readable alarms, visible stale-data states, device-confirmed controls and lightweight rendering for touch panels and other constrained displays.
 
+Build mode starts with an operator brief and an ASCII layout. The skill includes visual references, good and bad examples for each design topic, and a browser review workflow for checking hierarchy, fit and operator actions at the target viewport sizes.
+
 | Mode | What it does |
 | --- | --- |
 | `build` | Design, implement and verify an operator screen. |
@@ -83,6 +85,10 @@ For a manual install, replace the copied folder to update it or delete that fold
 > Use embedded-hmi-anti-slop in build mode for an 800×480 pump station touch panel. Show telemetry freshness, alarm priority and confirmed control state.
 
 > Audit the HMI in `src/` with embedded-hmi-anti-slop. Report severity, file, line and a fix for each finding.
+
+## Pump station example
+
+Open [the simulated pump station](examples/pump-station/index.html) in a browser. Its reference captures show the same operator task at [480×320](skills/embedded-hmi-anti-slop/references/images/pump-480x320.png), [800×480](skills/embedded-hmi-anti-slop/references/images/pump-800x480.png), and [1280×800](skills/embedded-hmi-anti-slop/references/images/pump-1280x800.png). Use the [layout guide](skills/embedded-hmi-anti-slop/references/layout.md) to adapt the composition.
 
 ## Limits
 

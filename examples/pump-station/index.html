@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pump station P-01 simulation</title>
+  <link rel="stylesheet" href="screen.css">
+  <script src="screen.js" defer></script>
+</head>
+<body>
+  <main class="station">
+    <header class="status">
+      <div class="identity">
+        <h1>Pump station</h1><span>Simulation</span>
+      </div>
+      <div class="linkline" aria-label="Station status">
+        <span>Manual</span><span id="link" role="status">Starting</span><span id="alarm-count">1 alarm</span>
+        <time id="heartbeat">— UTC</time>
+      </div>
+      <button type="button" class="sim-input" popovertarget="scenarios">Sim inputs</button>
+      <div id="scenarios" popover>
+        <label for="scenario">Simulated input</label>
+        <select id="scenario">
+          <option value="normal">Normal link</option>
+          <option value="lost">Link lost</option>
+          <option value="fault">Flow sensor fault</option>
+          <option value="pressure">High pressure</option>
+          <option value="timeout">Command replies lost</option>
+          <option value="clear">Clear alarm conditions</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="work">
+      <section class="process" aria-labelledby="process-title">
+        <div class="section-head">
+          <h2 id="process-title">P-01 · Discharge pump</h2>
+          <span>Tank TK-01</span>
+        </div>
+        <dl class="readings">
+          <div>
+            <dt>Pressure</dt>
+            <dd class="reading-value"><span id="pressure">—</span><span class="unit">kPa</span></dd>
+            <dd class="reading-note" id="pressure-note">Starting</dd>
+          </div>
+          <div>
+            <dt>Flow</dt>
+            <dd class="reading-value"><span id="flow">—</span><span class="unit">L/min</span></dd>
+            <dd class="reading-note" id="flow-note">Starting</dd>
+          </div>
+          <div>
+            <dt>Tank level</dt>
+            <dd class="reading-value"><span id="level">—</span><span class="unit">%</span></dd>
+            <dd class="reading-note" id="level-note">Starting</dd>
+          </div>
+        </dl>
+        <section class="route" aria-label="Equipment in process order">
+          <div><strong>TK-01</strong><span>Inlet tank</span></div>
+          <span class="route-line" aria-hidden="true">→</span>
+          <div><strong>P-01</strong><span id="route-state">Starting</span></div>
+          <span class="route-line" aria-hidden="true">→</span>
+          <div><strong>PT-01 / FT-01</strong><span>Discharge instruments</span></div>
+        </section>
+      </section>
+
+      <section class="controls" aria-labelledby="control-title">
+        <h2 id="control-title">P-01 controls</h2>
+        <dl class="states">
+          <div><dt>Actual</dt><dd id="actual">Starting</dd></div>
+          <div><dt>Requested</dt><dd id="requested">—</dd></div>
+        </dl>
+        <div class="buttons">
+          <button id="start" type="button" aria-describedby="command-status">Start P-01</button>
+          <button id="cancel-start" type="button" hidden>Cancel</button>
+          <button id="confirm-start" type="button" hidden>Confirm</button>
+          <button id="stop" type="button">Stop P-01</button>
+        </div>
+        <p id="command-status" role="status">Starting</p>
+      </section>
+    </div>
+
+    <section class="alarm" aria-label="Highest-priority alarm">
+      <span id="alarm-priority" class="priority">◆ WARN</span>
+      <div class="alarm-summary">
+        <strong id="alarm-message">Low inlet level</strong>
+        <span id="alarm-detail">TK-01 · Unacknowledged</span>
+      </div>
+      <button id="ack" type="button">Acknowledge</button>
+    </section>
+  </main>
+</body>
+</html>
