@@ -14,11 +14,11 @@ description: Design, build, review, or refine industrial and embedded operator s
 
 ## Establish the art direction before coding
 
-State the operator and working conditions, the screen and input type, the three most important values with units, the main action and its preconditions. Sketch an ASCII layout that shows their placement, persistent status, the top alarm, and Stop where applicable. State what moves at the smallest supported size.
+State the operator and working conditions, screen type and input, the information needed for the operator's next decision, and any action and preconditions. Sketch an ASCII layout and state what moves at the smallest supported size.
 
 Find the display sizes, viewing distance, lighting, input, UI stack, data sources, alarm priorities and equipment authority in the request or existing system. If screen details are unavailable, state the provisional assumption of an indoor 800×480 web touch panel. Mark unknown units, limits and alarm thresholds as placeholders.
 
-Before every build, read [the reference HTML](assets/reference.html) and open it at the target size when a browser is available. Apply its process-led hierarchy, equipment-bound readouts, limit-marked trends and persistent controls to the actual task. Use the target system's own equipment, tags, thresholds and actions. The reference contains static illustrative data. Use the existing application components when they fulfill the rules. For a new web screen, [base.css](assets/base.css) provides starter tokens and layout.
+Before building, read the [layout guide](references/layout.md) and open the visual example closest to the task at the target size when a browser is available. Adapt its visual language and choose the leading work area from the operator's decision. Use the target system's own data and actions. [base.css](assets/base.css) provides starter tokens and layout.
 
 ## Read what the task touches
 
@@ -36,16 +36,14 @@ Before every build, read [the reference HTML](assets/reference.html) and open it
 - Keep the highest-priority active alarm visible across views. Sort alarms by priority then time. Acknowledging silences the alarm. Only the cleared condition removes it from the active list.
 - Hold-to-run must stop on release, pointer cancel, lost pointer capture and window blur. The device must also stop on loss of repeat messages. A screen control never replaces a physical E-stop or a safety interlock.
 - Text must reach at least 4.5:1 contrast against its actual background in each supported theme and state. Pair semantic color with a readable label and a distinct shape where needed.
-- Default to a light-gray shell and panes. Use dark only for a documented dim operating room. Fill the whole operator viewport edge to edge with 1px panel dividers. Keep navigation and the full alarm strip present on every view. Put simulation controls on a separate test surface.
-- Give the largest work pane to a diagram of connected equipment, with tags and live values on their equipment or instruments. For a standalone device, draw its relevant parts or axes. Every analog channel needs a labeled limit with units and a matching limit line on a trend of timestamped samples. If the limit or history is unavailable, label it explicitly and leave the missing data blank.
+- Default to light gray. Use dark only for a documented dim operating room. Fill the operator viewport edge to edge and use 1px panel dividers. Put simulation controls on a separate test surface.
+- Show analog limits with units when applicable. Use trends for decisions that require history, and disclose unavailable limits or history.
 - Fit the operator panel without page scrolling or clipped text. Keep controls keyboard accessible and use at least 48×48 CSS px for touch and 64×64 for gloves. Use a single locally available font family and align tabular numbers.
 - Load runtime assets locally. Update changed fields only, limit visual redraws to a measured rate (typically 2–10 Hz), cap histories and logs, and dispose of timers and listeners. Reserve reduced-motion-safe transitions for state changes.
 
 ## Verify before reporting
 
 1. Run `python <skill-folder>/scripts/check_hmi.py <ui-source>`. Fix real findings and review the composition against [Anti-slop](references/anti-slop.md) by eye.
-2. In a browser, capture every target viewport at its actual dimensions and inspect the images. For a responsive web HMI with unspecified targets use 480×320, 800×480 and 1280×800. Compare scan order with the brief. Check the longest alarm and command states as well as long labels and large signed values. Check that the complete alarm row is within the viewport. Verify grayscale alarm identification, keyboard focus and touch target sizes. For remote web views also check 200% zoom.
-3. Disconnect or pause the data source and check freshness. Exercise pending, confirmed, failed and repeated actions, alarm acknowledgement and clearing, and every hold-to-run exit when applicable. Verify that Stop remains visible when switching views. Check the browser console and network for errors and unexpected runtime requests.
+2. In a browser, capture and inspect every target viewport. Default to 480×320, 800×480 and 1280×600 when sizes are unspecified. Compare scan order with the brief and apply the relevant checks in the references.
+3. Exercise the hard safety rules that apply, including source loss, command outcomes, alarm acknowledgement and clearing, and hold-to-run exits. Check the browser console and network for errors and unexpected requests.
 4. Record viewport sizes, a concrete critique and the correction or remaining issue. If a browser, hardware or an input condition is unavailable, state what was unverified. Label simulations and report every placeholder. Never infer physical validation from a demo.
-
-For the visual critique, compare the reference and implementation at the same sizes. At 480×320 test each tab separately. Verify one work zone, visible link state, top alarm and Stop, and a 12px minimum rendered text size including SVG. Check equal Start and Stop widths, separate hit areas, and current values with units in trend headers. Confirm that Stop and the longest command message fit above the full-width alarm strip.

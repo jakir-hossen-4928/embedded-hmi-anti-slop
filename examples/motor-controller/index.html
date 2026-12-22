@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor drive M-07 simulation</title>
+<link rel="stylesheet" href="../../skills/embedded-hmi-anti-slop/assets/base.css">
+<style>
+body { font-size: 14px; }
+.station { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+header, footer { padding: 8px 12px; background: var(--chrome); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+header { border-bottom: 1px solid var(--border); } footer { border-top: 1px solid var(--border); }
+h1, h2 { font-size: 1rem; }
+main { display: grid; grid-template-columns: minmax(0,2fr) minmax(200px,1fr); min-height: 0; }
+.monitor, .commands { padding: 12px; min-width: 0; }
+.monitor h2, .commands h2 { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 4px; }
+th, td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+th + th, th + td, td + td { padding-inline-start: 4px; }
+table :is(td,th):last-child { text-align: end; }
+td, output, time { font-variant-numeric: tabular-nums; }
+.commands { display: flex; flex-direction: column; gap: 8px; border-inline-start: 1px solid var(--border); }
+.states { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.states b { display: block; }
+.actions { display: grid; grid-template-columns: 116px minmax(48px,1fr); gap: 8px; }
+.actions button { padding-inline: 4px; border-color: var(--outline); }
+#stop { width: 116px; align-self: flex-end; margin-top: auto; border: 2px solid var(--outline); background: var(--surface); }
+#alarm[data-active="true"] { color: var(--critical); }
+#alarm-detail, #message { font-size: 12px; color: var(--label); }
+[hidden] { display: none !important; }
+button:focus-visible { outline: 2px solid var(--outline); outline-offset: 2px; }
+@media (max-width: 600px) {
+  header, footer { padding: 4px 8px; }
+  main { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+  .monitor, .commands { padding: 4px 8px; }
+  th, td { padding-block: 2px; font-size: 12px; }
+  .commands { border-inline-start: 0; border-block-start: 1px solid var(--border); gap: 4px; display: grid; grid-template-columns: minmax(0,1fr) 116px; }
+  .commands h2 { grid-column: 1 / -1; }
+  .states, #message { grid-column: 1 / -1; }
+  #stop { align-self: end; }
+}
+</style>
+<div class="station">
+  <header><h1>M-07 · Conveyor motor drive</h1><span>Simulation · <strong id="link">Starting</strong> · <time id="received">— UTC</time></span></header>
+  <main>
+    <section class="monitor" aria-labelledby="monitor-title">
+      <h2 id="monitor-title">Shaft and drive feedback</h2>
+      <table>
+        <thead><tr><th scope="col">Signal</th><th scope="col">Actual</th><th scope="col">Demo maximum</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shaft speed</th><td id="rpm">— rpm</td><td>1,500 rpm</td></tr>
+          <tr><th scope="row">Drive current</th><td id="current">— A</td><td>12.0 A</td></tr>
+          <tr><th scope="row">Winding temperature</th><td id="temp">— °C</td><td>85 °C</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="commands" aria-labelledby="command-title">
+      <h2 id="command-title">Drive command</h2>
+      <div class="states"><span>Actual <b id="actual">Starting</b></span><span>Requested <b id="requested">—</b></span></div>
+      <p id="message" role="status">Waiting for feedback</p>
+      <div class="actions">
+        <button type="button" id="start">Start M-07</button><button type="button" id="cancel" hidden>Cancel</button>
+        <button type="button" id="confirm" hidden>Confirm start</button>
+      </div>
+      <button type="button" id="stop">Stop M-07</button>
+    </section>
+  </main>
+  <footer><strong id="alarm">Starting</strong><span id="alarm-detail">Waiting for feedback</span></footer>
+</div>
+<script>
+const el = id => document.getElementById(id);
+const scenario = new URLSearchParams(location.search).get("scenario");
+const start = el("start"), stop = el("stop"), cancel = el("cancel"), confirm = el("confirm");
+const opened = Date.now();
+let lastMessage, actual = "Stopped", requested = "—", pending, confirmation = false;
+let outcome = "";
+
+function render() {
+  const stale = Date.now() - lastMessage > 2500;
+  const running = actual === "Running";
+  const utc = new Date(lastMessage).toISOString().slice(11, 19) + " UTC";
+  const message = confirmation ? "Confirm Start M-07." : outcome || (stale ? "Start blocked · feedback lost." : running ? "Stop is available." : "Ready for manual start.");
+  const values = {
+    link: stale ? "Link lost" : "Link live",
+    received: utc,
+    rpm: stale ? "— rpm" : running ? "980 rpm" : "0 rpm",
+    current: stale ? "— A" : running ? "5.6 A" : "0.0 A",
+    temp: stale ? "— °C" : running ? "46 °C" : "42 °C",
+    actual: stale ? "Unknown" : actual,
+    requested, message,
+    alarm: stale ? "▲ CRITICAL · Drive feedback lost" : "No active alarms",
+    "alarm-detail": stale ? "STALE · last update " + utc : "",
+  };
+  for (const [id, value] of Object.entries(values)) {
+    const target = el(id);
+    if (target.textContent !== value) target.textContent = value;
+  }
+  el("alarm").dataset.active = String(stale);
+  start.hidden = confirmation;
+  cancel.hidden = confirm.hidden = !confirmation;
+  start.disabled = confirm.disabled = stale || running || Boolean(pending);
+}
+
+function send(target) {
+  if (pending?.target === target) return;
+  if (pending) clearTimeout(pending.timer);
+  requested = target;
+  confirmation = false;
+  outcome = "Pending device confirmation";
+  pending = { target, timer: setTimeout(() => {
+    pending = undefined;
+    if (scenario === "timeout" || scenario === "lost") outcome = "Timed out · check feedback";
+    else {
+      actual = target;
+      outcome = "Confirmed by simulated drive";
+    }
+    render();
+  }, 700) };
+  render();
+}
+function dismiss() {
+  confirmation = false;
+  render();
+  start.focus();
+}
+start.addEventListener("click", () => {
+  confirmation = true;
+  render();
+  cancel.focus();
+});
+cancel.addEventListener("click", dismiss);
+confirm.addEventListener("click", event => {
+  if (event.detail > 1) return;
+  send("Running");
+  stop.focus();
+});
+stop.addEventListener("click", () => send("Stopped"));
+document.addEventListener("keydown", event => {
+  if (event.repeat && (event.key === " " || event.key === "Enter") && event.target.closest(".actions")) event.preventDefault();
+  if (confirmation && event.key === "Escape") dismiss();
+});
+function sample() {
+  if (scenario !== "lost" || Date.now() - opened < 1500) lastMessage = Date.now();
+  render();
+}
+sample();
+const timer = setInterval(sample, 1000);
+window.addEventListener("pagehide", () => {
+  clearInterval(timer);
+  if (pending) clearTimeout(pending.timer);
+}, { once: true });
+</script>
+</html>

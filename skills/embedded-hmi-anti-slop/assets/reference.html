@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pump station reference</title><style>*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pump station reference</title><style>*{box-sizing:border-box;margin:0}html,body{height:100%}
 body{font:14px/1.3 system-ui,"Segoe UI",sans-serif;background:#8d949b;color:#15181c;font-variant-numeric:tabular-nums}
 .app{height:100%;display:grid;gap:1px;grid-template:"top top" 40px "mimic side" minmax(0,1.5fr) "trend side" minmax(0,1fr) "al al" 76px "nav nav" 48px/minmax(0,1fr) 264px}
 .app>*{background:#d6d9dc;min-width:0;min-height:0}
@@ -8,15 +8,49 @@ header{grid-area:top;display:flex;align-items:center;gap:20px;padding:0 12px;bac
 .tr{display:flex;flex-direction:column;min-height:0}.th{display:flex;justify-content:space-between}.tr svg{flex:1;min-height:0;width:100%;background:#cdd1d5}
 small{font-size:12px;color:#3d444c}polyline,path{fill:none;vector-effect:non-scaling-stroke}.ln{stroke:#15181c;stroke-width:1.5}.lim{stroke:#565d65;stroke-dasharray:4 3}
 .w{background:#f2a900;padding:0 4px}
-aside{grid-area:side;padding:12px;display:flex;flex-direction:column;gap:8px}h2{font-size:15px}
+aside{grid-area:side;padding:12px;display:flex;flex-direction:column;gap:8px}.control-body{display:grid;gap:8px}.app [hidden]{display:none!important}h2{font-size:15px}
 dl{display:grid;grid-template-columns:1fr auto;gap:4px;border-block:1px solid #8d949b;padding:8px 0}dd{font-weight:600}
 button{font:600 14px system-ui,sans-serif;min-height:48px;border:1px solid #454c54;border-radius:2px;background:#eceef0;color:#15181c;padding:0 12px}
 button:disabled{border-style:dashed;background:transparent;color:#454c54}
 .al{grid-area:al;display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:16px;padding:0 12px}.al button{justify-self:end}
 nav{grid-area:nav;display:flex;gap:1px;background:#8d949b}nav button{flex:0 1 140px;border:0;border-radius:0;background:#bfc4c9}nav .on{background:#454c54;color:#eceef0}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr) 200px}header{gap:10px}.al{gap:8px}}</style>
-<div class="app"><header><b>Pump station · SIMULATION</b><span>MANUAL</span><span>Link live</span><span>1 alarm</span><span>10:03:21 UTC</span></header>
-<main class="m"><svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet" font-size="14" fill="#15181c">
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr) 200px}header{gap:10px}.al{gap:8px}}
+.m svg text{font-size:18px}.m svg .reading{font-size:19px}
+.compact-mimic,nav [data-view="controls"]{display:none}
+nav [aria-pressed="true"]{background:#454c54;color:#eceef0}
+button{min-width:48px}button:focus-visible{outline:2px solid #454c54;outline-offset:-4px}
+nav [aria-pressed="true"]:focus-visible{outline-color:#eceef0}
+#start,#stop{width:116px}#stop{align-self:end;margin-top:auto}
+.al>span:nth-last-of-type(1){justify-self:end}
+.alarm-list{grid-area:mimic;padding:12px;overflow:auto}
+.alarm-list li{margin:8px 0 0 20px}
+.app[data-active="trends"] .trs,.app[data-active="alarms"] .alarm-list{grid-row:2 / 4}
+@media(max-width:600px){
+ .app{background:#d6d9dc;grid-template:"top" 36px "zone" minmax(0,1fr) "stop" 52px "al" 56px "nav" 48px / minmax(0,1fr)}
+ header{padding:0 8px;gap:8px;font-size:12px}header b{font-size:14px}
+ .m,.trs,.control-body,.alarm-list{grid-area:zone}
+ .app[data-active="trends"] .trs,.app[data-active="alarms"] .alarm-list{grid-area:zone}
+ .m{display:grid;align-items:center;padding:4px 8px}.m>svg{display:none}
+ .compact-mimic{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:12px}
+ .compact-mimic div{display:grid;padding:4px;border:1px solid #454c54;background:#eceef0}
+ .trs{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:0;padding:0}
+ .tr{display:grid;grid-template-columns:minmax(0,1fr) 34%;grid-template-rows:auto auto;gap:0 8px;padding:2px 8px;border-bottom:1px solid #8d949b}
+ .tr svg{grid-area:1 / 2 / 3 / 3;height:100%}.th{gap:4px;font-size:12px}
+ .app[data-active="process"] .trs,.app:not([data-active="controls"]) .control-body{display:none}
+ aside{display:contents}.control-body{align-content:start;padding:4px 8px;gap:4px}
+ .control-body dl{display:flex;gap:4px 8px;flex-wrap:wrap;padding:2px 0;font-size:12px}
+ #stop{grid-area:stop;justify-self:end;align-self:center;margin:0 8px}
+ .al{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:0 8px}
+ .al .alarm-time,.al .ack-state{display:none}
+ nav button{flex:1;padding:0 4px}nav [data-view="controls"]{display:block}
+}
+</style>
+<div class="app" data-active="process"><header><b>Pump station · SNAPSHOT</b><span>MANUAL</span><span>Link live</span><span>1 alarm</span><span>10:03:21 UTC</span></header>
+<main class="m" id="process"><div class="compact-mimic">
+<div><b>TK-01 &middot; Inlet tank</b><span class="w">38.2 %</span><span>LO 40 %</span></div>
+<b>&rarr; P-01 stopped &rarr;</b>
+<div><b>Discharge</b><span>PT-01 &middot; 38.6 kPa</span><span>FT-01 &middot; 0.0 L/min</span></div>
+</div><svg role="img" aria-label="Inlet tank feeds pump and discharge instruments" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet" font-size="14" fill="#15181c">
 <g stroke="#454c54" stroke-width="3" fill="none"><path d="M140 160H268M332 160H600"/></g>
 <rect x="40" y="30" width="100" height="160" fill="#eceef0" stroke="#454c54" stroke-width="2"/>
 <rect x="41" y="129" width="98" height="60" fill="#8d949b"/>
@@ -25,14 +59,30 @@ nav{grid-area:nav;display:flex;gap:1px;background:#8d949b}nav button{flex:0 1 14
 <circle cx="300" cy="160" r="32" fill="#eceef0" stroke="#454c54" stroke-width="3"/><path d="M288 143L320 160L288 177Z" fill="none" stroke="#454c54" stroke-width="2"/>
 <text x="300" y="214" text-anchor="middle" font-weight="600">P-01 STOPPED</text>
 <g font-size="12"><path d="M430 160V104M545 160V104" stroke="#454c54"/></g>
-<rect x="382" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="390" y="72" font-size="12">PT-01</text><text x="470" y="96" text-anchor="end" font-size="18" font-weight="700">38.6 kPa</text>
-<rect x="497" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="505" y="72" font-size="12">FT-01</text><text x="585" y="96" text-anchor="end" font-size="18" font-weight="700">0.0 L/min</text>
+<rect x="382" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="390" y="72" font-size="12">PT-01</text><text class="reading" x="470" y="96" text-anchor="end" font-size="18" font-weight="700">38.6 kPa</text>
+<rect x="497" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="505" y="72" font-size="12">FT-01</text><text class="reading" x="585" y="96" text-anchor="end" font-size="18" font-weight="700">0.0 L/min</text>
 <text x="600" y="182" text-anchor="end">Discharge →</text></svg></main>
-<div class="trs"><div class="tr"><div class="th"><span>Pressure</span><b class="">38.6 <small>kPa</small></b></div>
-<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,14 60,15 110,13 130,40 200,41"/></svg><small>HI limit (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Flow</span><b class="">0.0 <small>L/min</small></b></div>
-<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,18 110,17 130,57 200,57"/></svg><small>HI limit (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Tank level</span><b class="w">38.2 <small>%</small></b></div>
+<div class="trs" id="trends"><div class="tr"><div class="th"><span>Pressure</span><b class="">38.6 <small>kPa</small></b></div>
+<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,14 60,15 110,13 130,40 200,41"/></svg><small>HI 400 kPa (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Flow</span><b class="">0.0 <small>L/min</small></b></div>
+<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,18 110,17 130,57 200,57"/></svg><small>HI 110 L/min (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Tank level</span><b class="w">38.2 <small>%</small></b></div>
 <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 44H200"/><polyline class="ln" points="0,20 70,30 140,42 200,50"/></svg><small>LO 40 % (demo) · last 10 min</small></div></div>
-<aside><h2>P-01 Discharge pump</h2><dl><dt>Actual</dt><dd>Stopped</dd><dt>Requested</dt><dd>Stopped</dd><dt>Last command</dt><dd>Confirmed</dd></dl>
-<button disabled>Start P-01</button><small>Blocked: tank level below LO limit (demo interlock).</small><button style="margin-top:auto">Stop P-01</button></aside>
-<section class="al"><b class="w">◆ WARN</b><span>09:57:00 UTC</span><span><b>TK-01 low level</b><br><small>Check inlet supply</small></span><span>Unacknowledged</span><button>Acknowledge</button></section>
-<nav><button class="on">Process</button><button>Trends</button><button>Alarms</button><button>Settings</button></nav></div>
+<section class="alarm-list" id="alarms" hidden><h2>Active alarms</h2><ul><li>&#9670; WARN &middot; 09:57 UTC &middot; TK-01 low level &middot; Unacknowledged</li></ul></section><aside><div class="control-body"><h2>P-01 Discharge pump</h2><dl><dt>Actual</dt><dd>Stopped</dd><dt>Requested</dt><dd>Stopped</dd><dt>Last command</dt><dd>Confirmed</dd></dl>
+<button id="start" disabled>Start P-01</button><small>Blocked: tank level below LO limit.</small></div><button id="stop" disabled title="Illustrative snapshot. No equipment connected.">Stop P-01</button></aside>
+<section class="al"><b class="w">◆ WARN</b><span class="alarm-time">09:57:00 UTC</span><span><b>TK-01 low level</b><br><small>Check inlet supply</small></span><span class="ack-state">Unacknowledged</span><button disabled title="Illustrative snapshot">Acknowledge</button></section>
+<nav aria-label="Reference views"><button data-view="process" aria-pressed="true">Process</button><button data-view="controls" aria-pressed="false">Controls</button><button data-view="trends" aria-pressed="false">Trends</button><button data-view="alarms" aria-pressed="false">Alarms</button></nav></div>
+<script>
+const app = document.querySelector(".app");
+const tabs = [...document.querySelectorAll("nav button")];
+const compact = matchMedia("(max-width: 600px)");
+function show(view) {
+  app.dataset.active = view;
+  for (const id of ["process", "trends", "alarms"]) {
+    document.getElementById(id).hidden = id !== view && !(view === "process" && id === "trends" && !compact.matches);
+  }
+  for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
+}
+for (const tab of tabs) tab.addEventListener("click", () => show(tab.dataset.view));
+compact.addEventListener("change", () => show(app.dataset.active === "controls" ? "process" : app.dataset.active));
+show("process");
+</script>
+</html>

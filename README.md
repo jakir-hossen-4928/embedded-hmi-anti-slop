@@ -90,6 +90,8 @@ For a manual install, replace the copied folder to update it or delete that fold
 
 Read the [visual reference](skills/embedded-hmi-anti-slop/assets/reference.html) before building. The [simulated pump station](examples/pump-station/index.html) applies its full-screen layout, equipment diagram and limit-marked trends at [800×480](skills/embedded-hmi-anti-slop/references/images/pump-800x480.png) and [1280×600](skills/embedded-hmi-anti-slop/references/images/pump-1280x600.png). Fault and timeout scenarios are available on the separate [test bench](examples/pump-station/test-bench.html).
 
+The [drone telemetry reference](skills/embedded-hmi-anti-slop/assets/drone-telemetry.html) leads with flight state. The [motor drive simulation](examples/motor-controller/index.html) uses the same visual language for shaft and drive diagnostics.
+
 ## Limits
 
 The optional Python 3 scanner flags text patterns and needs human review. The skill has no real-hardware validation or ISA-101 or safety certification. A screen never replaces a hardware E-stop or safety interlock.

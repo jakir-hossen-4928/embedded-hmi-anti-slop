@@ -4,7 +4,7 @@ Use one locally available family with regular and semibold weights and tabular d
 
 Set `font-variant-numeric: tabular-nums`. Right-align the numbers on a shared grid and reserve sufficient width for the largest signed value at the chosen precision. Give each reading an explicit unit and reserve the same column width as data changes. Size labels and containers for the longest expected strings, including localized text. Check with values such as −123.4 and 0.0, both before and after a stale transition.
 
-At 480×320 verify all visible text is at least 12 CSS px, including labels, units and timestamps. For SVG, multiply the text's computed size by the rendered transform scale. Reflow or use native text for any label below 12 px.
+At every target size verify all visible text is at least 12 CSS px, including labels, units and timestamps. For SVG, multiply the computed font size by the smallest rendered transform scale. Reflow or use native text for any label below 12 px.
 
 **Good.** Right-align 83.2 and −12.4 with one decimal in a fixed-width column and put kPa in an adjacent column. Values can update without shifting adjacent controls.
 
