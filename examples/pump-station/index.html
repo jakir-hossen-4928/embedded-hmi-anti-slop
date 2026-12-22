@@ -21,6 +21,14 @@
     <div class="work">
       <div class="process-area">
         <section class="mimic" id="process" aria-label="Process diagram">
+          <div class="compact-mimic" aria-label="Inlet tank, pump and discharge instruments">
+            <div class="compact-device"><strong>TK-01 · Inlet tank</strong><span id="compact-level"></span><span>LO 40 %</span></div>
+            <div class="compact-pump"><span aria-hidden="true">▷</span><strong id="compact-pump">P-01 · Starting</strong></div>
+            <div class="compact-instruments">
+              <div><strong>PT-01</strong><span id="compact-pressure"></span><span>HI 400 kPa</span></div>
+              <div><strong>FT-01</strong><span id="compact-flow"></span><span>HI 110 L/min</span></div>
+            </div>
+          </div>
           <svg class="diagram" viewBox="0 0 660 224" role="group" aria-label="Inlet tank feeds pump P-01 and discharge instruments PT-01 and FT-01">
             <path class="pipe" d="M167 152H610m-12-7 12 7-12 7"/>
             <rect class="equipment" x="44" y="32" width="124" height="152"/>
@@ -52,21 +60,21 @@
 
         <section class="trends" id="trends" aria-label="Analog trends over the last 60 seconds">
           <article data-channel="pressure">
-            <h2>Discharge pressure</h2>
+            <h2>Discharge pressure <span id="trend-pressure">— kPa</span></h2>
             <svg viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="Pressure history, 0 to 500 kilopascals">
               <path class="limit-line" d="M0 20H240"/><path class="trace"/>
             </svg>
             <p>HI 400 kPa · last 60 s</p>
           </article>
           <article data-channel="flow">
-            <h2>Discharge flow</h2>
+            <h2>Discharge flow <span id="trend-flow">— L/min</span></h2>
             <svg viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="Flow history, 0 to 140 liters per minute">
               <path class="limit-line" d="M0 21.43H240"/><path class="trace"/>
             </svg>
             <p>HI 110 L/min · last 60 s</p>
           </article>
           <article data-channel="level">
-            <h2>Inlet tank level</h2>
+            <h2>Inlet tank level <span id="trend-level">— %</span></h2>
             <svg viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="Tank level history, 0 to 100 percent">
               <path class="limit-line" d="M0 60H240"/><path class="trace"/>
             </svg>
@@ -81,6 +89,7 @@
       </div>
 
       <section class="controls" aria-labelledby="control-title">
+        <div class="control-content" id="control-content">
         <h2 id="control-title">P-01 · Discharge pump</h2>
         <dl class="states">
           <div><dt>Actual</dt><dd id="actual">Starting</dd></div>
@@ -93,6 +102,7 @@
           <button type="button" id="cancel-start" hidden>Cancel</button>
           <button type="button" id="confirm-start" hidden>Confirm start</button>
         </div>
+        </div>
         <button type="button" id="stop">Stop P-01</button>
       </section>
     </div>
@@ -104,6 +114,7 @@
     </section>
     <nav class="navigation" aria-label="Station views">
       <button type="button" data-view="process" aria-pressed="true">Process</button>
+      <button type="button" data-view="controls" aria-pressed="false">Controls</button>
       <button type="button" data-view="trends" aria-pressed="false">Trends</button>
       <button type="button" data-view="alarms" aria-pressed="false">Alarms</button>
     </nav>

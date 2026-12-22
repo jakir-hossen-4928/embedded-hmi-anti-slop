@@ -53,6 +53,9 @@ function render() {
     const fault = value === null;
     const staleNote = "STALE " + utc(lastSample).slice(0, 8) + "Z";
     setText(id, (stale || fault ? "—" : value.toFixed(1)) + " " + channel.unit);
+    const current = el(id).textContent + (stale ? " · " + staleNote : fault ? " · Sensor fault" : "");
+    setText("trend-" + id, current);
+    setText("compact-" + id, current);
     setText(id + "-note", stale ? staleNote : fault ? "Sensor fault" :
       id === "level" ? (lowLevel ? "◆ Low level" : "") : channel.prefix + " " + channel.limit + " " + channel.unit);
     el(id).dataset.severity = stale ? "" : id === "level" && lowLevel ? "warning" : id === "pressure" && highPressure ? "critical" : "";
@@ -63,6 +66,7 @@ function render() {
 
   setText("actual", stale ? "Unknown" : actual);
   setText("route-state", "P-01 · " + (stale ? "Unknown" : actual));
+  setText("compact-pump", el("route-state").textContent);
   setText("requested", requested);
   const blocked = stale ? "Start blocked · link lost" : lowLevel ? "Start blocked · tank below LO limit" :
     highPressure ? "Start blocked · pressure above HI limit" : readings.flow === null ? "Start blocked · flow sensor fault" :
@@ -203,12 +207,16 @@ ack.addEventListener("click", () => {
   if (ack.dataset.alarm) acknowledged.add(ack.dataset.alarm);
   render();
 });
+const compact = matchMedia("(max-width: 600px)");
+compact.addEventListener("change", () => {
+  if (!compact.matches && station.dataset.view === "controls") views[0].click();
+});
 for (const button of views) {
   button.addEventListener("click", () => {
     const view = button.dataset.view;
     station.dataset.view = view;
     el("process").hidden = view !== "process";
-    el("trends").hidden = view === "alarms";
+    el("trends").hidden = view === "alarms" || view === "controls";
     el("alarms").hidden = view !== "alarms";
     for (const item of views) item.setAttribute("aria-pressed", String(item === button));
   });

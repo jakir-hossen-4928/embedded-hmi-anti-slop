@@ -12,7 +12,7 @@ Scope starter grid-area rules to their owning shell. In the browser, verify the 
 
 | Screen | Composition |
 | --- | --- |
-| Compact, such as 480×320 | One task zone at a time when parallel zones cannot fit. If tabs are needed, keep the top status, top alarm and applicable Stop available outside the tabs. |
+| Compact, such as 480×320 | Reflow the screen into one task zone per view. For a station with process, controls, trends and alarms, provide those four tabs. On each tab verify the link state, highest-priority alarm and applicable Stop remain visible and unobstructed. |
 | Panel, such as 800×480 | Put process and controls side by side if both fit. Give the highest-priority alarm a stable row sized to fit its text and targets. |
 | Wide, such as 1280×800 | Use the extra space for relevant process context or a second equipment group. Keep type sizes stable at the same viewing distance. |
 | Portrait or remote | Stack by task priority. For remote monitoring, allow document scroll if needed, honor safe-area insets and add confirmation for remote control actions. |
@@ -26,6 +26,8 @@ Fit content at supported dimensions before locking a page shell. Avoid hiding ov
 ## Visual references
 
 Use the [reference HTML](../assets/reference.html) for the visual standard. These live simulation captures show how the same equipment, command pane, alarm and navigation fit two viewport sizes.
+
+At 480×320 each tab has one work zone. The link, alarm strip and Stop remain visible in [Process](images/pump-480x320.png), [Controls](images/pump-480x320-controls.png), [Trends](images/pump-480x320-trends.png) and [Alarms](images/pump-480x320-alarms.png).
 
 | Standard panel | Wide panel |
 | --- | --- |
