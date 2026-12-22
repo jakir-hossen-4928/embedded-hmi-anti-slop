@@ -1,0 +1,28 @@
+{
+  "name": "embedded-hmi-anti-slop",
+  "version": "1.0.0",
+  "description": "Agent skill for industrial and embedded HMI screens",
+  "license": "Apache-2.0",
+  "bin": {
+    "embedded-hmi-anti-slop": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=16.7"
+  },
+  "keywords": [
+    "agent-skill",
+    "hmi",
+    "embedded",
+    "claude-code",
+    "codex",
+    "opencode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jakir-hossen-4928/embedded-hmi-anti-slop.git"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "embedded-hmi",
+  "owner": { "name": "Jakir" },
+  "plugins": [{ "name": "embedded-hmi-anti-slop", "source": "./", "description": "Agent skill for industrial and embedded HMI screens" }]
+}
