@@ -88,7 +88,7 @@ For a manual install, replace the copied folder to update it or delete that fold
 
 ## Pump station example
 
-Open [the simulated pump station](examples/pump-station/index.html) in a browser. Its reference captures show the same operator task at [480×320](skills/embedded-hmi-anti-slop/references/images/pump-480x320.png), [800×480](skills/embedded-hmi-anti-slop/references/images/pump-800x480.png), and [1280×800](skills/embedded-hmi-anti-slop/references/images/pump-1280x800.png). Use the [layout guide](skills/embedded-hmi-anti-slop/references/layout.md) to adapt the composition.
+Read the [visual reference](skills/embedded-hmi-anti-slop/assets/reference.html) before building. The [simulated pump station](examples/pump-station/index.html) applies its full-screen layout, equipment diagram and limit-marked trends at [800×480](skills/embedded-hmi-anti-slop/references/images/pump-800x480.png) and [1280×600](skills/embedded-hmi-anti-slop/references/images/pump-1280x600.png). Fault and timeout scenarios are available on the separate [test bench](examples/pump-station/test-bench.html).
 
 ## Limits
 

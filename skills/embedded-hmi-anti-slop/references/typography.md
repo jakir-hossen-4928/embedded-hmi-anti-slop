@@ -4,6 +4,8 @@ Use one locally available family with regular and semibold weights and tabular d
 
 Set `font-variant-numeric: tabular-nums`. Right-align the numbers on a shared grid and reserve sufficient width for the largest signed value at the chosen precision. Give each reading an explicit unit and reserve the same column width as data changes. Size labels and containers for the longest expected strings, including localized text. Check with values such as −123.4 and 0.0, both before and after a stale transition.
 
+Check diagram text at its rendered size. A scalable diagram shrinks its labels too. If the smallest target makes essential labels unreadable at the operator's viewing distance, reflow the diagram or attach the labels with native text at the chosen type scale.
+
 **Good.** Right-align 83.2 and −12.4 with one decimal in a fixed-width column and put kPa in an adjacent column. Values can update without shifting adjacent controls.
 
 **Bad.** Mix a display face and monospace, hide the pressure unit in a tooltip, and use viewport-scaled type. Rapid updates move the reading and the operator cannot confirm the unit by touch.
