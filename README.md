@@ -1,5 +1,7 @@
 # Embedded HMI Anti-Slop
 
+<img src="assets/logo.png" alt="Industrial HMI panel with a telemetry trace and alarm indicator" width="112" height="112">
+
 An agent skill for industrial and embedded HMI screens in PLC, SCADA, IoT and robotics projects. It guides agents toward readable alarms, visible stale-data states, device-confirmed controls and lightweight rendering for touch panels and other constrained displays.
 
 | Mode | What it does |
@@ -49,7 +51,7 @@ npx skills add jakir-hossen-4928/embedded-hmi-anti-slop --skill embedded-hmi-ant
 
 ### Manual copy
 
-Copy the entire [`skills/embedded-hmi-anti-slop/`](skills/embedded-hmi-anti-slop/) directory into the appropriate folder in the table, so the resulting path ends in `skills/embedded-hmi-anti-slop/SKILL.md`. For other agents that support the [Agent Skills specification](https://agentskills.io/specification), use their documented skills directory.
+Copy the entire [`skills/embedded-hmi-anti-slop/`](https://github.com/jakir-hossen-4928/embedded-hmi-anti-slop/tree/main/skills/embedded-hmi-anti-slop) directory into the appropriate folder in the table, so the resulting path ends in `skills/embedded-hmi-anti-slop/SKILL.md`. For other agents that support the [Agent Skills specification](https://agentskills.io/specification), use their documented skills directory.
 
 ## Update or uninstall
 
