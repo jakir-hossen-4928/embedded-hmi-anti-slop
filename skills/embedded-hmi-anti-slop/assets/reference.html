@@ -59,15 +59,15 @@ nav [aria-pressed="true"]:focus-visible{outline-color:#eceef0}
 <circle cx="300" cy="160" r="32" fill="#eceef0" stroke="#454c54" stroke-width="3"/><path d="M288 143L320 160L288 177Z" fill="none" stroke="#454c54" stroke-width="2"/>
 <text x="300" y="214" text-anchor="middle" font-weight="600">P-01 STOPPED</text>
 <g font-size="12"><path d="M430 160V104M545 160V104" stroke="#454c54"/></g>
-<rect x="382" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="390" y="72" font-size="12">PT-01</text><text class="reading" x="470" y="96" text-anchor="end" font-size="18" font-weight="700">38.6 kPa</text>
-<rect x="497" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="505" y="72" font-size="12">FT-01</text><text class="reading" x="585" y="96" text-anchor="end" font-size="18" font-weight="700">0.0 L/min</text>
+<rect x="382" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="390" y="69" font-size="12">PT-01</text><text class="reading" x="470" y="97" text-anchor="end" font-size="18" font-weight="700">38.6 kPa</text>
+<rect x="497" y="54" width="96" height="50" fill="#eceef0" stroke="#454c54"/><text x="505" y="69" font-size="12">FT-01</text><text class="reading" x="585" y="97" text-anchor="end" font-size="18" font-weight="700">0.0 L/min</text>
 <text x="600" y="182" text-anchor="end">Discharge →</text></svg></main>
 <div class="trs" id="trends"><div class="tr"><div class="th"><span>Pressure</span><b class="">38.6 <small>kPa</small></b></div>
 <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,14 60,15 110,13 130,40 200,41"/></svg><small>HI 400 kPa (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Flow</span><b class="">0.0 <small>L/min</small></b></div>
 <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 8H200"/><polyline class="ln" points="0,18 110,17 130,57 200,57"/></svg><small>HI 110 L/min (demo) · last 10 min</small></div><div class="tr"><div class="th"><span>Tank level</span><b class="w">38.2 <small>%</small></b></div>
 <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="lim" d="M0 44H200"/><polyline class="ln" points="0,20 70,30 140,42 200,50"/></svg><small>LO 40 % (demo) · last 10 min</small></div></div>
 <section class="alarm-list" id="alarms" hidden><h2>Active alarms</h2><ul><li>&#9670; WARN &middot; 09:57 UTC &middot; TK-01 low level &middot; Unacknowledged</li></ul></section><aside><div class="control-body"><h2>P-01 Discharge pump</h2><dl><dt>Actual</dt><dd>Stopped</dd><dt>Requested</dt><dd>Stopped</dd><dt>Last command</dt><dd>Confirmed</dd></dl>
-<button id="start" disabled>Start P-01</button><small>Blocked: tank level below LO limit.</small></div><button id="stop" disabled title="Illustrative snapshot. No equipment connected.">Stop P-01</button></aside>
+<button id="start" disabled>Start P-01</button><small>Blocked: tank level below LO limit.</small></div><button id="stop" type="button">Stop P-01</button></aside>
 <section class="al"><b class="w">◆ WARN</b><span class="alarm-time">09:57:00 UTC</span><span><b>TK-01 low level</b><br><small>Check inlet supply</small></span><span class="ack-state">Unacknowledged</span><button disabled title="Illustrative snapshot">Acknowledge</button></section>
 <nav aria-label="Reference views"><button data-view="process" aria-pressed="true">Process</button><button data-view="controls" aria-pressed="false">Controls</button><button data-view="trends" aria-pressed="false">Trends</button><button data-view="alarms" aria-pressed="false">Alarms</button></nav></div>
 <script>
@@ -82,6 +82,9 @@ function show(view) {
   for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.view === view));
 }
 for (const tab of tabs) tab.addEventListener("click", () => show(tab.dataset.view));
+document.getElementById("stop").addEventListener("click", () => {
+  alert("P-01 is already stopped in this snapshot. No equipment is connected.");
+});
 compact.addEventListener("change", () => show(app.dataset.active === "controls" ? "process" : app.dataset.active));
 show("process");
 </script>

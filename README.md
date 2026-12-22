@@ -92,6 +92,8 @@ Read the [visual reference](skills/embedded-hmi-anti-slop/assets/reference.html)
 
 The [drone telemetry reference](skills/embedded-hmi-anti-slop/assets/drone-telemetry.html) leads with flight state. The [motor drive simulation](examples/motor-controller/index.html) uses the same visual language for shaft and drive diagnostics.
 
+To test example layouts with Node.js 20 or later, run `npm ci`, `npx playwright install chromium`, then `npm run test:layout`. Set `HMI_BROWSER_CHANNEL=msedge` to use an installed Microsoft Edge. The suite discovers HTML examples and skill assets and checks every visible tab at 480×320, 800×480 and 1280×600.
+
 ## Limits
 
 The optional Python 3 scanner flags text patterns and needs human review. The skill has no real-hardware validation or ISA-101 or safety certification. A screen never replaces a hardware E-stop or safety interlock.

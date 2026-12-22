@@ -32,7 +32,7 @@ Before building, read the [layout guide](references/layout.md) and open the visu
 
 - Base freshness timeouts on each source's update interval. For stale or lost data show dashes or a struck value, `STALE` and the last update time. Missing values never display as zero. Derive heartbeat and link state from received messages. Handle startup, sensor fault and out-of-range states explicitly.
 - Show requested and actual device states separately. Show pending and failure or timeout. Report success only after device confirmation and prevent duplicate sends while the request is pending.
-- Require a second deliberate step for hazardous actions and name the action and target. Keep Stop visible on every applicable view and available in one step. Display setpoint limits and reject values outside them.
+- Require a second deliberate step for hazardous actions and name the action and target. Where Stop exists, keep it visible and enabled in one step on every applicable view, including while another command is pending or the link is unavailable. Report whether the stop was confirmed. Display setpoint limits and reject values outside them.
 - Keep the highest-priority active alarm visible across views. Sort alarms by priority then time. Acknowledging silences the alarm. Only the cleared condition removes it from the active list.
 - Hold-to-run must stop on release, pointer cancel, lost pointer capture and window blur. The device must also stop on loss of repeat messages. A screen control never replaces a physical E-stop or a safety interlock.
 - Text must reach at least 4.5:1 contrast against its actual background in each supported theme and state. Pair semantic color with a readable label and a distinct shape where needed.

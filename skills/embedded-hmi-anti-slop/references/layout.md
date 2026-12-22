@@ -2,6 +2,8 @@
 
 Use size and position to establish scan order. Put the operator's decision in the first task area and place each action near what it affects.
 
+Every part of a diagram must identify equipment, encode its state or show a meaningful connection. Remove remaining marks. For numeric limits, put the reading and threshold on the same scale and label both.
+
 | Screen purpose | Leading work area |
 | --- | --- |
 | Process | A flow mimic linking equipment. Put tags and readings at their source. |

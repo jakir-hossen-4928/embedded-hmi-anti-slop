@@ -15,12 +15,16 @@ main { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); grid-t
 section { padding: 12px; min-width: 0; min-height: 0; }
 .pose { display: grid; grid-template-rows: auto minmax(0,1fr); }
 .pose svg { display: block; width: 100%; height: 100%; min-height: 0; color: var(--outline); }
-.pose path, .pose circle { vector-effect: non-scaling-stroke; }
+.pose path { vector-effect: non-scaling-stroke; }
 .telemetry { border-inline-start: 1px solid var(--border); }
 dl { margin-top: 8px; }
 dl div { display: flex; justify-content: space-between; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 dd { font-weight: 650; font-variant-numeric: tabular-nums; text-align: end; }
 .note { color: var(--label); font-size: 12px; }
+.battery-scale { position: relative; height: 12px; margin-top: 4px; border: 1px solid var(--outline); background: var(--surface); }
+.battery-scale span { display: block; width: 67%; height: 100%; background: var(--outline); }
+.battery-scale i { position: absolute; inset: -1px auto -1px 20%; width: 2px; background: var(--warning); }
+.battery-scale i::after { content: ""; position: absolute; inset: 0 auto 0 -4px; border-inline-start: 1px solid var(--surface); }
 @media (max-width: 600px) {
   main { grid-template-columns: 42% 58%; }
   section { padding: 8px; }
@@ -31,15 +35,11 @@ dd { font-weight: 650; font-variant-numeric: tabular-nums; text-align: end; }
   <header><h1>Survey drone D-04</h1><span>Recorded simulation · 10:03:21 UTC</span></header>
   <main>
     <section class="pose">
-      <div><h2>Holding position</h2><p class="note">Level attitude · heading 087° east</p></div>
-      <svg viewBox="0 0 220 160" role="img" aria-label="Top view of the level airframe facing east">
-        <path d="M12 80H208M110 16V144" stroke="currentColor" stroke-dasharray="4 4"/>
-        <g fill="var(--surface)" stroke="currentColor" stroke-width="2">
-          <path d="M59 29L161 131M161 29L59 131"/>
-          <circle cx="59" cy="29" r="22"/><circle cx="161" cy="29" r="22"/>
-          <circle cx="59" cy="131" r="22"/><circle cx="161" cy="131" r="22"/>
-          <path d="M91 64H116L139 80L116 96H91Z"/>
-        </g>
+      <div><h2>Holding position</h2><p class="note">Heading 087° · dashed line is north</p></div>
+      <svg viewBox="0 0 220 160" role="img" aria-label="Heading 087 degrees clockwise from north">
+        <path d="M110 22V80" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>
+        <path d="M104 28l6-6 6 6" fill="none" stroke="currentColor"/>
+        <path d="M110 80V24l-8 10m8-10 8 10" transform="rotate(87 110 80)" fill="none" stroke="currentColor" stroke-width="2"/>
       </svg>
     </section>
     <section class="telemetry">
@@ -48,10 +48,12 @@ dd { font-weight: 650; font-variant-numeric: tabular-nums; text-align: end; }
         <div><dt>Altitude AGL</dt><dd>28.4 m</dd></div>
         <div><dt>Ground speed</dt><dd>0.6 m/s</dd></div>
         <div><dt>Heading</dt><dd>087° E</dd></div>
-        <div><dt>Battery</dt><dd>67 %</dd></div>
-        <div><dt>Battery reserve</dt><dd>20 %</dd></div>
         <div><dt>Navigation</dt><dd>GNSS fix</dd></div>
       </dl>
+      <section class="battery" aria-label="Battery and reserve" style="padding: 4px 0">
+        <p><strong>Battery 67 %</strong> <span class="note">· reserve 20 %</span></p>
+        <div class="battery-scale" role="img" aria-label="Battery at 67 percent with reserve marker at 20 percent"><span></span><i></i></div>
+      </section>
     </section>
   </main>
   <footer><strong>Snapshot</strong><span>Link state unavailable in recording</span></footer>

@@ -13,11 +13,16 @@ h1, h2 { font-size: 1rem; }
 main { display: grid; grid-template-columns: minmax(0,2fr) minmax(200px,1fr); min-height: 0; }
 .monitor, .commands { padding: 12px; min-width: 0; }
 .monitor h2, .commands h2 { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 4px; }
-th, td { padding: 6px 0; border-bottom: 1px solid var(--border); }
-th + th, th + td, td + td { padding-inline-start: 4px; }
-table :is(td,th):last-child { text-align: end; }
-td, output, time { font-variant-numeric: tabular-nums; }
+.monitor { display: grid; align-content: start; gap: 12px; }
+.drive { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; }
+.drive span:not([aria-hidden]) { padding: 8px 4px; border: 1px solid var(--outline); background: var(--surface); text-align: center; }
+.signals { display: grid; gap: 8px; }
+.signal { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-variant-numeric: tabular-nums; }
+.signal meter { grid-column: 1 / -1; width: 100%; height: 16px; }
+.signal meter::-webkit-meter-optimum-value { background: var(--outline); }
+.signal small { font-size: 12px; }
+.command-content { display: grid; gap: 8px; }
+.motor-tabs { display: none; }
 .commands { display: flex; flex-direction: column; gap: 8px; border-inline-start: 1px solid var(--border); }
 .states { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .states b { display: block; }
@@ -30,30 +35,42 @@ td, output, time { font-variant-numeric: tabular-nums; }
 button:focus-visible { outline: 2px solid var(--outline); outline-offset: 2px; }
 @media (max-width: 600px) {
   header, footer { padding: 4px 8px; }
-  main { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+  .station { grid-template-rows: auto minmax(0,1fr) auto 48px; }
+  main { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) 48px; }
   .monitor, .commands { padding: 4px 8px; }
-  th, td { padding-block: 2px; font-size: 12px; }
-  .commands { border-inline-start: 0; border-block-start: 1px solid var(--border); gap: 4px; display: grid; grid-template-columns: minmax(0,1fr) 116px; }
-  .commands h2 { grid-column: 1 / -1; }
-  .states, #message { grid-column: 1 / -1; }
-  #stop { align-self: end; }
+  .monitor { grid-row: 1; grid-template-rows: auto auto auto; align-content: start; gap: 2px; }
+  .signals { gap: 2px; }
+  .signal { grid-template-columns: minmax(0,1fr) auto auto; font-size: 12px; gap: 0 8px; }
+  .signal small { grid-row: 1; grid-column: 3; }
+  .signal meter { height: 12px; }
+  .drive { font-size: 12px; gap: 4px; }
+  .drive span:not([aria-hidden]) { padding: 2px; }
+  .commands { display: contents; }
+  .command-content { grid-row: 1; align-content: start; padding: 4px 8px; gap: 4px; }
+  .station[data-view="feedback"] .command-content, .station[data-view="controls"] .monitor { display: none; }
+  #stop { grid-row: 2; align-self: start; justify-self: end; margin: 0 8px 0 0; }
+  .motor-tabs { display: flex; }
+  .motor-tabs button { flex: 1; border-radius: 0; }
+  .motor-tabs [aria-pressed="true"] { background: var(--outline); color: var(--surface); }
 }
 </style>
-<div class="station">
+<div class="station" data-view="feedback">
   <header><h1>M-07 · Conveyor motor drive</h1><span>Simulation · <strong id="link">Starting</strong> · <time id="received">— UTC</time></span></header>
   <main>
     <section class="monitor" aria-labelledby="monitor-title">
       <h2 id="monitor-title">Shaft and drive feedback</h2>
-      <table>
-        <thead><tr><th scope="col">Signal</th><th scope="col">Actual</th><th scope="col">Demo maximum</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Shaft speed</th><td id="rpm">— rpm</td><td>1,500 rpm</td></tr>
-          <tr><th scope="row">Drive current</th><td id="current">— A</td><td>12.0 A</td></tr>
-          <tr><th scope="row">Winding temperature</th><td id="temp">— °C</td><td>85 °C</td></tr>
-        </tbody>
-      </table>
+      <div class="drive" aria-label="Drive power and mechanical path">
+        <span>Drive · Current</span><span aria-hidden="true">→</span>
+        <span>Motor · Winding</span><span aria-hidden="true">→</span><span>Shaft · Speed</span>
+      </div>
+      <div class="signals">
+        <div class="signal"><label for="current-bar">Drive current</label><strong id="current">— A</strong><meter id="current-bar" max="12" value="0" hidden></meter><small>Maximum 12.0 A</small></div>
+        <div class="signal"><label for="temp-bar">Winding temperature</label><strong id="temp">— °C</strong><meter id="temp-bar" max="85" value="0" hidden></meter><small>Maximum 85 °C</small></div>
+        <div class="signal"><label for="rpm-bar">Shaft speed</label><strong id="rpm">— rpm</strong><meter id="rpm-bar" max="1500" value="0" hidden></meter><small>Maximum 1,500 rpm</small></div>
+      </div>
     </section>
     <section class="commands" aria-labelledby="command-title">
+      <div class="command-content">
       <h2 id="command-title">Drive command</h2>
       <div class="states"><span>Actual <b id="actual">Starting</b></span><span>Requested <b id="requested">—</b></span></div>
       <p id="message" role="status">Waiting for feedback</p>
@@ -61,10 +78,12 @@ button:focus-visible { outline: 2px solid var(--outline); outline-offset: 2px; }
         <button type="button" id="start">Start M-07</button><button type="button" id="cancel" hidden>Cancel</button>
         <button type="button" id="confirm" hidden>Confirm start</button>
       </div>
+      </div>
       <button type="button" id="stop">Stop M-07</button>
     </section>
   </main>
   <footer><strong id="alarm">Starting</strong><span id="alarm-detail">Waiting for feedback</span></footer>
+  <nav class="motor-tabs" aria-label="Motor views"><button type="button" data-view="feedback" aria-pressed="true">Feedback</button><button type="button" data-view="controls" aria-pressed="false">Controls</button></nav>
 </div>
 <script>
 const el = id => document.getElementById(id);
@@ -95,6 +114,11 @@ function render() {
     if (target.textContent !== value) target.textContent = value;
   }
   el("alarm").dataset.active = String(stale);
+  for (const id of ["rpm", "current", "temp"]) {
+    const meter = el(id + "-bar");
+    meter.hidden = stale;
+    if (!stale) meter.value = parseFloat(values[id]);
+  }
   start.hidden = confirmation;
   cancel.hidden = confirm.hidden = !confirmation;
   start.disabled = confirm.disabled = stale || running || Boolean(pending);
@@ -134,6 +158,11 @@ confirm.addEventListener("click", event => {
   stop.focus();
 });
 stop.addEventListener("click", () => send("Stopped"));
+const tabs = [...document.querySelectorAll(".motor-tabs button")];
+for (const tab of tabs) tab.addEventListener("click", () => {
+  document.querySelector(".station").dataset.view = tab.dataset.view;
+  for (const item of tabs) item.setAttribute("aria-pressed", String(item === tab));
+});
 document.addEventListener("keydown", event => {
   if (event.repeat && (event.key === " " || event.key === "Enter") && event.target.closest(".actions")) event.preventDefault();
   if (confirmation && event.key === "Escape") dismiss();
